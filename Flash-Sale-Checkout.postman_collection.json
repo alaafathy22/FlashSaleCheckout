@@ -1,0 +1,653 @@
+{
+	"info": {
+		"_postman_id": "flash-sale-checkout-api",
+		"name": "Flash-Sale Checkout API",
+		"description": "Complete API collection for Flash-Sale Checkout System with test data",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "Get Product 1 - iPhone 15 Pro",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/products/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Product 2 - Samsung Galaxy S24",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/products/2",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "2"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Product 3 - MacBook Pro M3",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/products/3",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "3"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Non-Existent Product",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/products/999",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "999"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Holds",
+			"item": [
+				{
+					"name": "Create Hold - 2 Units",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set('hold_id', jsonData.data.hold_id);",
+									"    pm.environment.set('product_id', jsonData.data.product_id);",
+									"    pm.environment.set('quantity', jsonData.data.quantity);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"product_id\": 1,\n    \"quantity\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/holds",
+							"host": ["{{base_url}}"],
+							"path": ["api", "holds"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Hold - 5 Units",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"product_id\": 2,\n    \"quantity\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/holds",
+							"host": ["{{base_url}}"],
+							"path": ["api", "holds"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Hold - Excessive Quantity (Should Fail)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"product_id\": 1,\n    \"quantity\": 10000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/holds",
+							"host": ["{{base_url}}"],
+							"path": ["api", "holds"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Hold - Invalid Product (Should Fail)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"product_id\": 999,\n    \"quantity\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/holds",
+							"host": ["{{base_url}}"],
+							"path": ["api", "holds"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Hold - Zero Quantity (Should Fail)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"product_id\": 1,\n    \"quantity\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/holds",
+							"host": ["{{base_url}}"],
+							"path": ["api", "holds"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "Create Order from Hold",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set('order_id', jsonData.data.order_id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"hold_id\": {{hold_id}}\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/orders/{{order_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders", "{{order_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Order - Invalid Hold (Should Fail)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"hold_id\": 99999\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Payment Webhooks",
+			"item": [
+				{
+					"name": "Payment Webhook - Success",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"idempotency_key\": \"{{$guid}}\",\n    \"order_id\": {{order_id}},\n    \"status\": \"success\",\n    \"payload\": {\n        \"transaction_id\": \"txn_{{$randomInt}}\",\n        \"payment_method\": \"credit_card\",\n        \"amount\": 1999.98\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/webhook",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payments", "webhook"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Payment Webhook - Failed",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"idempotency_key\": \"{{$guid}}\",\n    \"order_id\": {{order_id}},\n    \"status\": \"failed\",\n    \"payload\": {\n        \"error\": \"Insufficient funds\",\n        \"error_code\": \"INSUFFICIENT_FUNDS\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/webhook",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payments", "webhook"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Payment Webhook - Duplicate (Test Idempotency)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"idempotency_key\": \"test-duplicate-key-123\",\n    \"order_id\": 1,\n    \"status\": \"success\",\n    \"payload\": {\n        \"transaction_id\": \"txn_duplicate_test\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/webhook",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payments", "webhook"]
+						},
+						"description": "Send this request twice to test idempotency"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Complete Flow",
+			"item": [
+				{
+					"name": "Step 1 - Get Product Info",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Product exists', function() {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Has available stock', function() {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data.available_stock).to.be.above(0);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/products/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Step 2 - Create Hold",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Hold created successfully', function() {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set('hold_id', jsonData.data.hold_id);",
+									"    pm.environment.set('order_product_id', jsonData.data.product_id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"product_id\": 1,\n    \"quantity\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/holds",
+							"host": ["{{base_url}}"],
+							"path": ["api", "holds"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Step 3 - Verify Stock Reduced",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Available stock reduced', function() {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data.available_stock).to.be.below(jsonData.data.stock);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/products/{{order_product_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "{{order_product_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Step 4 - Create Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Order created successfully', function() {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set('order_id', jsonData.data.order_id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"hold_id\": {{hold_id}}\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Step 5 - Process Payment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Payment processed successfully', function() {",
+									"    pm.response.to.have.status(200);",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data.success).to.be.true;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"idempotency_key\": \"{{$guid}}\",\n    \"order_id\": {{order_id}},\n    \"status\": \"success\",\n    \"payload\": {\n        \"transaction_id\": \"txn_{{$timestamp}}\",\n        \"payment_method\": \"credit_card\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/webhook",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payments", "webhook"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Step 6 - Verify Order Paid",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Order status is paid', function() {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data.status).to.equal('paid');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/orders/{{order_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders", "{{order_id}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:9000",
+			"type": "string"
+		}
+	]
+}
